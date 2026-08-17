@@ -1,5 +1,7 @@
 from flask import Flask
 import os
+
+from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from config import Config
 from internal.exception import CustomException
@@ -15,6 +17,7 @@ class Http(Flask):
             *args,
             config: Config,
             db: SQLAlchemy,
+            migrate:Migrate,
             router: Router,
             **kwargs):
 
@@ -24,6 +27,7 @@ class Http(Flask):
 
         self.register_error_handler(Exception, self._register_error_handle)
         db.init_app(self)
+        migrate.init_app(app=self,db=db,directory='internal/migration')
 
     def _register_error_handle(self, error: Exception):
         if isinstance(error, CustomException):

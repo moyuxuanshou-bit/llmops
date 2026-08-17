@@ -5,6 +5,7 @@ import os
 from flask import request
 
 from internal.exception import ValidationException
+from internal.server import AppService
 from pkg.response import validation_error_data, success_data
 from internal.schema import CompletionReq
 
@@ -38,3 +39,9 @@ class AppHandler:
         content = completion.choices[0].message.content
 
         return success_data(data=content)
+
+    app_service: AppService
+
+    def create_app(self):
+        app = self.app_service.create_app(name='测试应用', description='阶段二测试')
+        return success_data({'id': str(app.id), 'name': app.name})
